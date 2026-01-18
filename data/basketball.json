@@ -1,0 +1,17 @@
+{
+  "lead": {
+    "primary": ["Post play", "Defender legality", "Block / charge"],
+    "secondary": ["Weak-side rebounding", "Help on drives"],
+    "flow": ["Defender position", "Legal guarding position", "Contact", "Advantage / disadvantage", "Finish of play"]
+  },
+  "trail": {
+    "primary": ["Wing play", "Weak-side help", "Spotting illegal screens"],
+    "secondary": ["Rebounding help", "Assist on drives"],
+    "flow": ["Check spacing", "Defender position", "Backup calls", "Flow of play"]
+  },
+  "center": {
+    "primary": ["High post", "Paint control", "Monitor block/charge"],
+    "secondary": ["Rebounding", "Off-ball defense help"],
+    "flow": ["Positioning", "Contact", "Help on drives", "Transition coverage"]
+  }
+}

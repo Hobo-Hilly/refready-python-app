@@ -1,0 +1,115 @@
+<DutiesScreen>:
+    md_bg_color: app.theme_cls.bg_darkest  # optional - helps visibility
+
+    MDBoxLayout:
+        orientation: 'vertical'
+
+        MDTopAppBar:
+            title: "Duties"
+            elevation: 4
+            left_action_items: [["arrow-left", lambda x: app.go_home()]]
+
+        ScrollView:
+            do_scroll_x: False
+
+            MDBoxLayout:
+                orientation: 'vertical'
+                padding: dp(16)
+                spacing: dp(20)
+                size_hint_y: None
+                height: self.minimum_height   # ← critical for no overlap
+
+                MDLabel:
+                    id: title
+                    halign: "center"
+                    font_style: "H6"
+                    theme_text_color: "Primary"
+                    size_hint_y: None
+                    height: self.texture_size[1] + dp(12)
+
+                MDCard:
+                    orientation: "vertical"
+                    padding: dp(16)
+                    spacing: dp(8)
+                    size_hint_y: None
+                    height: self.minimum_height
+                    elevation: 2
+                    md_bg_color: app.theme_cls.bg_light
+
+                    MDLabel:
+                        text: "Primary Responsibilities"
+                        bold: True
+                        theme_text_color: "Primary"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+
+                    MDLabel:
+                        id: primary
+                        text: ""
+                        theme_text_color: "Secondary"
+                        markup: True
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(8)   # ← extra buffer
+                        text_size: self.width - dp(16), None   # ← important!
+                        halign: "left"
+                        valign: "top"
+
+                MDCard:
+                    orientation: "vertical"
+                    padding: dp(16)
+                    spacing: dp(8)
+                    size_hint_y: None
+                    height: self.minimum_height
+                    elevation: 2
+
+                    MDLabel:
+                        text: "Secondary / Off-Ball"
+                        bold: True
+                        theme_text_color: "Primary"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+
+                    MDLabel:
+                        id: secondary
+                        text: ""
+                        theme_text_color: "Secondary"
+                        markup: True
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(8)
+                        text_size: self.width - dp(16), None
+                        halign: "left"
+                        valign: "top"
+
+                MDCard:
+                    orientation: "vertical"
+                    padding: dp(16)
+                    spacing: dp(8)
+                    size_hint_y: None
+                    height: self.minimum_height
+                    elevation: 2
+
+                    MDLabel:
+                        text: "Flow / Rotations / Other"
+                        bold: True
+                        theme_text_color: "Primary"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+
+                    MDLabel:
+                        id: other
+                        text: ""
+                        theme_text_color: "Secondary"
+                        markup: True
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(8)
+                        text_size: self.width - dp(16), None
+                        halign: "left"
+                        valign: "top"
+
+                FitImage:
+                    id: diagram
+                    source: ""
+                    size_hint_y: None
+                    height: dp(380)
+                    allow_stretch: True
+                    keep_ratio: True

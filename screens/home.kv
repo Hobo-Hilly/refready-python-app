@@ -1,0 +1,61 @@
+<HomeScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+
+        MDTopAppBar:
+            title: "Ref Ready"
+            elevation: 4
+            left_action_items: [["menu", lambda x: None]]
+
+        MDBoxLayout:
+            orientation: 'vertical'
+            padding: dp(16)
+            spacing: dp(24)
+
+            MDLabel:
+                text: "Basketball Officials Quick Reference"
+                halign: "center"
+                font_style: "H5"
+                theme_text_color: "Primary"
+
+            MDRaisedButton:
+                text: "2-Person Crew"
+                pos_hint: {"center_x": .5}
+                on_release: app.set_crew("2-person")
+
+            MDRaisedButton:
+                text: "3-Person Crew"
+                pos_hint: {"center_x": .5}
+                on_release: app.set_crew("3-person")
+
+            MDSeparator:
+
+            MDLabel:
+                text: "Quick Access:"
+                halign: "center"
+                theme_text_color: "Secondary"
+
+            GridLayout:
+                cols: 2
+                spacing: dp(16)
+                padding: dp(8)
+
+                MDRectangleFlatIconButton:
+                    text: "Mechanics"
+                    icon: "run-fast"
+                    on_release: root.manager.current = "mechanics"
+
+                MDRectangleFlatIconButton:
+                    text: "Coverage Areas"
+                    icon: "vector-square"
+                    on_release: root.manager.current = "coverage"
+
+                MDRectangleFlatIconButton:
+                    text: "Hand Signals"
+                    icon: "hand-wave"
+                    on_release: root.manager.current = "signals"
+
+                MDRectangleFlatIconButton:
+                    text: "Technical Fouls"
+                    icon: "alert-circle"
+                    on_release: root.manager.current = "techfouls"

@@ -1,0 +1,34 @@
+<CrewScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+
+        MDTopAppBar:
+            title: f"{app.current_crew} Crew Positions"
+            left_action_items: [["arrow-left", lambda x: app.go_home()]]
+
+        MDBoxLayout:
+            orientation: 'vertical'
+            padding: dp(24)
+            spacing: dp(32)
+
+            MDRaisedButton:
+                text: "LEAD"
+                md_bg_color: app.theme_cls.primary_color
+                pos_hint: {"center_x": .5}
+                on_release: app.set_role("lead")
+
+            MDRaisedButton:
+                text: "TRAIL"
+                md_bg_color: app.theme_cls.primary_dark
+                pos_hint: {"center_x": .5}
+                disabled: app.current_crew == "2-person"
+                opacity: 0.4 if app.current_crew == "2-person" else 1
+                on_release: app.set_role("trail") if not self.disabled else None
+
+            MDRaisedButton:
+                text: "CENTER"
+                md_bg_color: app.theme_cls.primary_light
+                pos_hint: {"center_x": .5}
+                disabled: app.current_crew == "2-person"
+                opacity: 0.4 if app.current_crew == "2-person" else 1
+                on_release: app.set_role("center") if not self.disabled else None
